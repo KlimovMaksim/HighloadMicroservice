@@ -1,18 +1,13 @@
 spring:
-  application:
-    name: HighloadMicroservice
-
   config:
     activate:
       on-profile: dev
 
-  datasource:
-    driver-class-name: org.postgresql.Driver
+  r2dbc:
+    url: r2dbc:postgresql://${DB_HOST}:${POSTGRESQL_DOCKER_PORT}/${POSTGRESQL_DB}
     username: ${POSTGRESQL_USER}
     password: ${POSTGRESQL_PASSWORD}
-    url: jdbc:postgresql://${DB_HOST}:${POSTGRESQL_DOCKER_PORT}/${POSTGRESQL_DB}
-
-  jpa:
-    show-sql: true
-    hibernate:
-      ddl-auto: create-drop
+    pool:
+      enabled: true
+      initial-size: 5
+      max-size: 20
